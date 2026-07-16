@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/style.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1><%= name %></h1>
+
+    <% if (isOnline) { %>
+    <p>Online</p>
+    <% } %>
+    
+    <p><%= role %></p>
+    <ul>
+      <% hobbies.forEach((hobby) => { %>
+      <li><%= hobby %></li>
+      <% })%>
+    </ul>
+  </body>
+</html>
