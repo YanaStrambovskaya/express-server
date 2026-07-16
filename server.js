@@ -1,6 +1,15 @@
 const express = require("express");
 const app = express();
 
+const notFound = require("./middlewares/notFound");
+const logger = require("./middlewares/logger");
+
+app.use(logger);
+
+app.use(express.json());
+
+app.use(express.static("public"));
+
 app.get("/", (req, res) => {
   res.status(200).type("text/plain").send("Main page. Code 200 — success.");
 });
@@ -47,8 +56,27 @@ app.get("/time", (req, res) => {
     .send(`Current time: ${new Date().toLocaleString("uk-UA")}`);
 });
 
-app.use((req, res) => {
-  res.status(404).type("text/plain").send("Page not found. Code 404.");
+app.post("/feedback", (req, res) => {
+  const { name } = req.body;
+
+  if (!name) {
+    return res.status(400).type("text/plain").send(`Name is required`);
+  }
+  res
+    .status(200)
+    .type("text/plain")
+    .send(`Thank you, ${name}! Your response was received.`);
+});
+
+app.get("/crash", (req, res) => {
+  throw new Error("Test error");
+});
+
+app.use(notFound);
+
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).type("text/plain").send("Something went wrong!");
 });
 
 app.listen(3000, () => {
